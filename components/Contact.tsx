@@ -56,7 +56,7 @@ export default function Contact() {
               <Magnetic>
                 <a
                   href={`mailto:${site.email}?subject=${encodeURIComponent("Hello Abdul")}`}
-                  className="inline-flex h-12 items-center justify-center gap-3 bg-sage px-6 text-[15px] font-medium text-ink transition-colors hover:bg-paper"
+                  className="inline-flex h-12 items-center justify-center gap-3 btn-fill bg-sage px-6 text-[15px] font-medium text-ink [--fill-ink:var(--color-ink)] [--fill:var(--color-paper)]"
                 >
                   <Mail size={17} strokeWidth={1.75} />
                   Email me
@@ -66,7 +66,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={copy}
-                  className="relative inline-flex h-12 min-w-[170px] items-center justify-center gap-3 overflow-hidden border border-[#3a3a3a] px-6 text-[15px] font-medium transition-colors hover:border-paper"
+                  className="btn-fill inline-flex h-12 min-w-[170px] items-center justify-center gap-3 border border-[#3a3a3a] px-6 text-[15px] font-medium [--fill-ink:var(--color-ink)] [--fill:var(--color-paper)]"
                 >
                   <AnimatePresence mode="wait" initial={false}>
                     {copied ? (

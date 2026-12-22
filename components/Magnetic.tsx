@@ -3,12 +3,15 @@
 import { motion, useMotionValue, useSpring } from "motion/react";
 import type { PointerEvent, ReactNode } from "react";
 import { FINE_POINTER, useMediaQuery } from "@/lib/useMedia";
+import "./fill.css";
 
-const spring = { stiffness: 250, damping: 20, mass: 0.4 };
-const clamp = (v: number) => Math.max(-6, Math.min(6, v));
+const spring = { stiffness: 180, damping: 14, mass: 0.4 };
+/** Furthest the button travels, in px: reached when the pointer is at its edge. */
+const PULL_X = 14;
+const PULL_Y = 11;
 
 /**
- * Pulls its child a few pixels towards the mouse. Does nothing on touch screens or with reduced motion.
+ * Pulls its child towards the mouse. Does nothing on touch screens or with reduced motion.
  * The outer box stays put, so the hover area and the layout never move.
  */
 export default function Magnetic({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -21,8 +24,8 @@ export default function Magnetic({ children, className = "" }: { children: React
   const move = (e: PointerEvent<HTMLDivElement>) => {
     if (!enabled || e.pointerType !== "mouse") return;
     const r = e.currentTarget.getBoundingClientRect();
-    x.set(clamp((e.clientX - r.left - r.width / 2) * 0.15));
-    y.set(clamp((e.clientY - r.top - r.height / 2) * 0.3));
+    x.set(((e.clientX - r.left) / r.width - 0.5) * 2 * PULL_X);
+    y.set(((e.clientY - r.top) / r.height - 0.5) * 2 * PULL_Y);
   };
   const reset = () => {
     x.set(0);

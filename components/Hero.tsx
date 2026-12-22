@@ -64,7 +64,7 @@ export default function Hero() {
           <Magnetic>
             <a
               href="#work"
-              className="group inline-flex h-12 items-center justify-between gap-3 bg-ink px-5 text-[15px] font-medium text-paper transition-colors hover:bg-[#2b2b2b]"
+              className="group inline-flex h-12 items-center justify-between gap-3 btn-fill bg-ink px-5 text-[15px] font-medium text-paper [--fill-ink:var(--color-ink)] [--fill:var(--color-sage)]"
             >
               Explore my work
               <ArrowDown size={17} strokeWidth={1.75} className="transition-transform duration-300 motion-safe:group-hover:translate-y-0.5" />
@@ -74,7 +74,7 @@ export default function Hero() {
             <a
               href={site.resume}
               download
-              className="group inline-flex h-12 items-center justify-between gap-3 border border-ink px-5 text-[15px] font-medium transition-colors hover:bg-ink hover:text-paper"
+              className="group inline-flex h-12 items-center justify-between gap-3 btn-fill border border-ink px-5 text-[15px] font-medium [--fill-ink:var(--color-paper)] [--fill:var(--color-ink)]"
             >
               Download resume
               <Download size={17} strokeWidth={1.75} />

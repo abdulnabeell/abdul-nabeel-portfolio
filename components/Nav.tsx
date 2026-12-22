@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/lib/data";
+import Magnetic from "./Magnetic";
 
 export default function Nav() {
   const [hidden, setHidden] = useState(false);
@@ -104,12 +105,14 @@ export default function Nav() {
           </ul>
 
           <div className="hidden justify-self-end md:col-span-3 md:block">
-            <a
-              href={`mailto:${site.email}`}
-              className="pointer-events-auto inline-flex rounded-full bg-ink px-5 py-2.5 text-[14px] font-medium text-paper shadow-[0_10px_30px_-12px_rgba(23,23,23,0.35)] transition-colors hover:bg-[#2b2b2b]"
-            >
-              Get in touch
-            </a>
+            <Magnetic className="ml-auto w-fit">
+              <a
+                href={`mailto:${site.email}`}
+                className="btn-fill pointer-events-auto inline-flex rounded-full bg-ink px-5 py-2.5 text-[14px] font-medium text-paper shadow-[0_10px_30px_-12px_rgba(23,23,23,0.35)] [--fill-ink:var(--color-ink)] [--fill:var(--color-sage)]"
+              >
+                Get in touch
+              </a>
+            </Magnetic>
           </div>
 
           <button
