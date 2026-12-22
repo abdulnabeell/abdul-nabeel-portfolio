@@ -1,0 +1,27 @@
+/* Project images wipe open from the bottom while the screenshot settles from a slight zoom. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .shot:not([data-in]) > * {
+    clip-path: inset(100% 0 0 0);
+  }
+  .shot img {
+    transform: scale(1.25);
+    transform-origin: top;
+  }
+  .shot[data-in] > * {
+    animation: shot-open 1.2s cubic-bezier(0.76, 0, 0.24, 1) backwards;
+  }
+  .shot[data-in] img {
+    transform: none;
+    transition:
+      transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+      scale 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@keyframes shot-open {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}

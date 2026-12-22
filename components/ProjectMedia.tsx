@@ -13,8 +13,8 @@ export default function ProjectMedia({ href, children }: { href?: string; childr
   const [hover, setHover] = useState(false);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 500, damping: 40, mass: 0.4 });
-  const sy = useSpring(y, { stiffness: 500, damping: 40, mass: 0.4 });
+  const sx = useSpring(x, { stiffness: 220, damping: 24, mass: 0.6 });
+  const sy = useSpring(y, { stiffness: 220, damping: 24, mass: 0.6 });
 
   const reduce = useMediaQuery(REDUCED_MOTION);
 
@@ -45,7 +45,7 @@ export default function ProjectMedia({ href, children }: { href?: string; childr
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.6 }}
             transition={{ duration: 0.2 }}
-            className="pointer-events-none absolute left-0 top-0 z-10 ml-4 mt-4 inline-flex items-center gap-1.5 whitespace-nowrap bg-ink px-3 py-2 text-[13px] font-medium text-paper"
+            className="pointer-events-none absolute left-0 top-0 z-10 ml-4 mt-4 inline-flex items-center gap-2 whitespace-nowrap bg-ink px-4 py-3 text-[15px] font-medium text-paper"
           >
             Visit site
             <ArrowUpRight size={14} strokeWidth={2} />

@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Magnetic from "./Magnetic";
 import { projects, type Project } from "@/lib/data";
 import ProjectMedia from "./ProjectMedia";
+import ProjectReveal from "./ProjectReveal";
 import ProjectVisual from "./ProjectVisual";
 import SectionHeader from "./SectionHeader";
 import Rise from "./Rise";
@@ -74,9 +75,11 @@ function ProjectRow({ project, index, priority = false }: { project: Project; in
   return (
     <article className="group container-grid border-t border-line py-10 md:py-14">
       <div className="col-span-4 md:col-span-7">
-        <ProjectMedia href={project.url}>
-          <ProjectVisual project={project} variant={index} priority={priority} />
-        </ProjectMedia>
+        <ProjectReveal>
+          <ProjectMedia href={project.url}>
+            <ProjectVisual project={project} variant={index} priority={priority} />
+          </ProjectMedia>
+        </ProjectReveal>
       </div>
 
       <div className="col-span-4 mt-8 flex flex-col md:col-span-5 md:mt-0 md:pl-6 lg:pl-10">
