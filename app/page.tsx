@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import Nav from "@/components/Nav";
 import Projects from "@/components/Projects";
+import ScrollProgress from "@/components/ScrollProgress";
 import Skills from "@/components/Skills";
 
 export default function Home() {
@@ -24,6 +25,7 @@ export default function Home() {
       </main>
       <Footer />
       <BackToTop />
+      <ScrollProgress />
     </>
   );
 }

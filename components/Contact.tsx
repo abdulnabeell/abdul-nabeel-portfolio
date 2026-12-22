@@ -6,6 +6,7 @@ import { useState } from "react";
 import Magnetic from "./Magnetic";
 import { site } from "@/lib/data";
 import Reveal from "./Reveal";
+import RisingPanel from "./RisingPanel";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -28,7 +29,8 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="bg-ink py-24 text-paper md:py-36">
+    <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-hidden py-24 text-paper md:py-36">
+      <RisingPanel />
       <div className="container-grid">
         <p className="col-span-4 mb-6 text-sm text-[#a6a6a6] md:col-span-3 md:mb-0">Contact</p>
         <h2
