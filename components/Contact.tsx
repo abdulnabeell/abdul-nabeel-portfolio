@@ -5,7 +5,7 @@ import { Check, Copy, Mail } from "lucide-react";
 import { useState } from "react";
 import Magnetic from "./Magnetic";
 import { site } from "@/lib/data";
-import Reveal from "./Reveal";
+import Words from "./Words";
 import RisingPanel from "./RisingPanel";
 
 export default function Contact() {
@@ -37,8 +37,8 @@ export default function Contact() {
           id="contact-title"
           className="col-span-4 text-[clamp(2.75rem,7.5vw,7rem)] font-semibold leading-[0.98] tracking-[-0.045em] md:col-span-9"
         >
-          <Reveal>Have an idea?</Reveal>{" "}
-          <Reveal delay={0.08}>Let&rsquo;s build something together.</Reveal>
+          <Words text="Have an idea?" />{" "}
+          <Words text="Let’s build something together." from={3} />
         </h2>
       </div>
 

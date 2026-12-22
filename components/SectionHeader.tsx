@@ -1,4 +1,4 @@
-import Reveal from "./Reveal";
+import Words from "./Words";
 import Rule from "./Rule";
 
 type Props = { label: string; title: string; id: string };
@@ -13,7 +13,7 @@ export default function SectionHeader({ label, title, id }: Props) {
         id={`${id}-title`}
         className="col-span-4 text-[clamp(2.25rem,5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] md:col-span-9"
       >
-        <Reveal>{title}</Reveal>
+        <Words text={title} />
       </h2>
     </header>
   );

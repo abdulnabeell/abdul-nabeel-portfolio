@@ -1,0 +1,45 @@
+/* A thick sage stroke draws across, then thins away to leave the usual hairline. */
+.rule-line,
+.rule-ink {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  transform-origin: left;
+}
+.rule-line {
+  height: 1px;
+  background: var(--color-line);
+}
+.rule-ink {
+  height: 3px;
+  background: var(--color-sage);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .rule-line {
+    transform: scaleX(0);
+    transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  [data-in] > .rule-line {
+    transform: none;
+  }
+  [data-in] > .rule-ink {
+    animation: rule-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+}
+@keyframes rule-draw {
+  0% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  50%,
+  75% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
