@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Project } from "@/lib/data";
+import ParallaxWindow from "./ParallaxWindow";
 
 /**
  * A browser window on a neutral panel. Holds the project's real screenshot when one is set,
@@ -18,7 +19,7 @@ export default function ProjectVisual({
 }) {
   return (
     <div className={`relative overflow-hidden border border-line bg-panel ${featured ? "aspect-[16/10] md:aspect-[2/1]" : "aspect-[16/10]"}`}>
-      <div
+      <ParallaxWindow
         className={`absolute flex flex-col overflow-hidden border border-line bg-paper shadow-[0_24px_48px_-24px_rgba(23,23,23,0.18)] transition-transform duration-[1.2s] ease-out-expo motion-safe:group-hover:-translate-y-[2.5%] ${
           featured ? "inset-x-[6%] top-[8%] -bottom-[6%] md:inset-x-[14%] md:top-[10%]" : "inset-x-[7%] top-[8%] -bottom-[6%]"
         }`}
@@ -47,7 +48,7 @@ export default function ProjectVisual({
             {wireframes[variant % wireframes.length]}
           </div>
         )}
-      </div>
+      </ParallaxWindow>
     </div>
   );
 }
