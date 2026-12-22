@@ -1,0 +1,48 @@
+/* Groups rise in one after another, chips following. The hovered group steps forward. */
+.skill-body::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.75rem;
+  z-index: -1;
+  background: var(--color-sage-soft);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+@media (min-width: 768px) {
+  .skill-body::before {
+    inset: 0 -1.25rem;
+  }
+}
+@media (hover: hover) {
+  .skill-row:hover .skill-body::before {
+    opacity: 1;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .skill-shift {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .skill-row:hover .skill-shift {
+    transform: translateX(14px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .skill-row,
+  .skill-chip {
+    opacity: 0;
+    translate: 0 48px;
+    transition:
+      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--batch, 0) * 140ms);
+  }
+  .skill-chip {
+    translate: 0 24px;
+    transition-delay: calc(var(--batch, 0) * 140ms + var(--i) * 55ms + 150ms);
+  }
+  .skill-row[data-in],
+  .skill-row[data-in] .skill-chip {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
