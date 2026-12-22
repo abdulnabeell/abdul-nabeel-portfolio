@@ -1,23 +1,22 @@
-"use client";
-
-import { motion } from "motion/react";
 import { ArrowDown, Download } from "lucide-react";
 import { hero, site } from "@/lib/data";
-import Reveal from "./Reveal";
 
-const ease = [0.16, 1, 0.3, 1] as const;
-const base = 0.95; // starts as the intro curtain lifts
+/* Opening timing lives here; the keyframes are in globals.css. Everything has settled by 1.15s. */
+function Line({ children, delay }: { children: React.ReactNode; delay: number }) {
+  return (
+    <span className="block overflow-hidden pb-[0.08em]">
+      <span className="intro-line block" style={{ animationDelay: `${delay}s` }}>
+        {children}
+      </span>
+    </span>
+  );
+}
 
 function FadeIn({ children, delay, className = "" }: { children: React.ReactNode; delay: number; className?: string }) {
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.9, ease, delay: base + delay }}
-    >
+    <div className={`intro-fade ${className}`} style={{ animationDelay: `${delay}s` }}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -32,18 +31,14 @@ export default function Hero() {
             {site.name}, {site.role}
           </span>
           <span aria-hidden>
-            <Reveal immediate delay={base}>
-              {site.firstName}
-            </Reveal>
-            <Reveal immediate delay={base + 0.08}>
-              {site.lastName}
-            </Reveal>
+            <Line delay={0.05}>{site.firstName}</Line>
+            <Line delay={0.15}>{site.lastName}</Line>
           </span>
         </h1>
       </div>
 
       <div className="container-grid relative z-30 border-t border-line bg-paper pb-8 pt-6 md:pb-10 md:pt-8">
-        <FadeIn delay={0.25} className="col-span-4 mb-8 md:col-span-3 md:mb-0">
+        <FadeIn delay={0.35} className="col-span-4 mb-8 md:col-span-3 md:mb-0">
           <a href="#contact" className="inline-flex items-center gap-2.5 text-[15px] text-ink">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage opacity-60 motion-reduce:animate-none" />
@@ -54,7 +49,7 @@ export default function Hero() {
           <p className="mt-2 text-[15px] text-muted-strong">{site.location}</p>
         </FadeIn>
 
-        <FadeIn delay={0.35} className="col-span-4 md:col-span-6">
+        <FadeIn delay={0.45} className="col-span-4 md:col-span-6">
           <p className="max-w-[22ch] text-[clamp(1.5rem,2.6vw,2.25rem)] font-medium leading-[1.12] tracking-[-0.025em]">
             {hero.headline}
           </p>
@@ -62,7 +57,7 @@ export default function Hero() {
         </FadeIn>
 
         <FadeIn
-          delay={0.45}
+          delay={0.55}
           className="col-span-4 mt-8 flex flex-col gap-3 sm:flex-row md:col-span-3 md:mt-0 md:flex-col md:items-stretch"
         >
           <a

@@ -65,7 +65,7 @@ Replace `public/resume/Abdul_Nabeel_A_Resume.pdf` (keep the file name, or update
 ```
 app/            layout (SEO metadata, JSON-LD), page, sitemap, robots, icon
 components/     Nav, Hero, About, Experience, Skills, Projects, ProjectVisual,
-                ProjectMedia, Education, Contact, Footer, BackToTop, Reveal, SectionHeader, Intro
+                ProjectMedia, Education, Contact, Footer, BackToTop, Reveal, SectionHeader
 lib/data.ts     all content
 public/resume/  downloadable CV
 ```
