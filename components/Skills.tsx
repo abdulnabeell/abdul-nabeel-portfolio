@@ -9,16 +9,16 @@ export default function Skills() {
     <section id="skills" aria-labelledby="skills-title" className="py-20 md:py-28">
       <SectionHeader id="skills" label="Skills" title="The tools I work with." />
 
-      <div className="mt-12 md:mt-20">
+      <div className="group/skills mt-12 md:mt-20">
         {skills.map((group, gi) => (
-          <div key={group.category} className="container-grid group/row">
+          <div key={group.category} className="container-grid group/row transition-opacity duration-300 group-hover/skills:opacity-55 hover:opacity-100!">
             <div className="col-span-4 grid grid-cols-subgrid border-t border-line py-6 transition-colors duration-500 group-hover/row:border-ink md:col-span-12 md:py-8">
               <h3 className="relative col-span-4 mb-4 flex items-baseline gap-3 md:col-span-3 md:mb-0">
                 <span
                   aria-hidden
-                  className="h-2 w-2 origin-left scale-0 bg-sage transition-transform duration-500 ease-out-expo group-hover/row:scale-100"
+                  className="absolute left-0 top-[0.6em] h-2 w-2 origin-left scale-0 bg-sage transition-transform duration-500 ease-out-expo group-hover/row:scale-100"
                 />
-                <span className="-ml-5 text-xl font-medium tracking-[-0.02em] transition-[margin] duration-500 ease-out-expo group-hover/row:ml-0">
+                <span className="text-xl font-medium tracking-[-0.02em] transition-transform duration-500 ease-out-expo group-hover/row:translate-x-5">
                   {group.category}
                 </span>
                 <span aria-hidden className="ml-auto text-sm tabular-nums text-muted-strong md:hidden">
