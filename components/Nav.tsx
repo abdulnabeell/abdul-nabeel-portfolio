@@ -161,13 +161,13 @@ export default function Nav() {
               ))}
             </ul>
             <div className="mt-auto flex flex-col gap-2 text-[15px] text-muted-strong">
-              <a href={`mailto:${site.email}`} className="text-ink">
+              <a href={`mailto:${site.email}`} className="link-underline w-fit text-ink">
                 {site.email}
               </a>
               <div className="flex gap-6">
-                <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href={site.resume} download>Resume</a>
+                <a href={site.github} target="_blank" rel="noopener noreferrer" className="link-underline">GitHub</a>
+                <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="link-underline">LinkedIn</a>
+                <a href={site.resume} download className="link-underline">Resume</a>
               </div>
             </div>
           </motion.div>
