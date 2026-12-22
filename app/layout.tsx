@@ -1,8 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/schibsted-grotesk";
+import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/lib/data";
 import Providers from "@/components/Providers";
+
+// Preloaded, with a size-matched fallback so text does not move when the font arrives.
+const schibsted = localFont({
+  src: "../node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2",
+  weight: "400 900",
+  variable: "--font-schibsted",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -67,7 +75,7 @@ const personSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={schibsted.variable}>
       <body className="bg-paper text-ink">
         <script
           type="application/ld+json"
