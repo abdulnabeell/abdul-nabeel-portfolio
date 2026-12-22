@@ -21,7 +21,7 @@ export default function Reveal({ children, delay = 0, className = "", immediate 
   return (
     <span ref={ref} className={`block overflow-hidden pb-[0.08em] ${className}`}>
       <motion.span
-        className="block will-change-transform"
+        className="block will-change-transform motion-reduce:transform-none!"
         initial={{ y: "105%" }}
         animate={{ y: show ? "0%" : "105%" }}
         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay }}

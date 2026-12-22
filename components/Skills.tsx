@@ -29,12 +29,13 @@ export default function Skills() {
                 {group.items.map((item, i) => (
                   <motion.li
                     key={item}
+                    className="motion-reduce:transform-none! motion-reduce:opacity-100!"
                     initial={{ opacity: 0, y: 8 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "0px 0px -8% 0px" }}
                     transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.04 * i + 0.02 * gi }}
                   >
-                    <span className="inline-block cursor-default rounded-[3px] border border-line bg-paper px-3.5 py-2 text-[15px] leading-none transition-[background-color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-sage hover:bg-sage">
+                    <span className="inline-block cursor-default rounded-[3px] border border-line bg-paper px-3.5 py-2 text-[15px] leading-none transition-[background-color,border-color,transform] duration-300 motion-safe:hover:-translate-y-0.5 hover:border-sage hover:bg-sage">
                       {item}
                     </span>
                   </motion.li>

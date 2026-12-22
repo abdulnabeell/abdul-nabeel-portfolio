@@ -34,6 +34,18 @@
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "kern";
   }
+  /* Safety net: no CSS animation or transition runs for visitors who ask for less motion. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+    }
+  }
   ::selection {
     background: var(--color-sage);
     color: var(--color-ink);

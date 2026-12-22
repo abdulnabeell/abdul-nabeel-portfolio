@@ -70,7 +70,7 @@ export default function Hero() {
             className="group inline-flex h-12 items-center justify-between gap-3 bg-ink px-5 text-[15px] font-medium text-paper transition-colors hover:bg-[#2b2b2b]"
           >
             Explore my work
-            <ArrowDown size={17} strokeWidth={1.75} className="transition-transform duration-300 group-hover:translate-y-0.5" />
+            <ArrowDown size={17} strokeWidth={1.75} className="transition-transform duration-300 motion-safe:group-hover:translate-y-0.5" />
           </a>
           <a
             href={site.resume}
