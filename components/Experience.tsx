@@ -1,4 +1,5 @@
 import { experience } from "@/lib/data";
+import CountUp from "./CountUp";
 import SectionHeader from "./SectionHeader";
 
 export default function Experience() {
@@ -44,7 +45,7 @@ export default function Experience() {
                     >
                       <dt className="mt-3 max-w-[22ch] text-sm leading-snug text-muted-strong">{m.label}</dt>
                       <dd className="text-[clamp(2.5rem,6vw,5.25rem)] font-semibold leading-none tracking-[-0.05em] tabular-nums">
-                        {m.value}
+                        <CountUp value={m.value} />
                       </dd>
                     </div>
                   ))}
