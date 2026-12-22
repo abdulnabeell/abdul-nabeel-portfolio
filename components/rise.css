@@ -1,0 +1,15 @@
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .rise {
+    opacity: 0;
+    translate: 0 52px;
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--batch, 0) * 120ms);
+  }
+  .rise[data-in],
+  .rise:focus-within {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

@@ -4,6 +4,7 @@ import { projects, type Project } from "@/lib/data";
 import ProjectMedia from "./ProjectMedia";
 import ProjectVisual from "./ProjectVisual";
 import SectionHeader from "./SectionHeader";
+import Rise from "./Rise";
 
 function VisitLink({ project }: { project: Project }) {
   if (!project.url) return null;
@@ -79,23 +80,29 @@ function ProjectRow({ project, index, priority = false }: { project: Project; in
       </div>
 
       <div className="col-span-4 mt-8 flex flex-col md:col-span-5 md:mt-0 md:pl-6 lg:pl-10">
-        <Meta project={project} />
-        <h3 className="mt-3 text-[clamp(1.9rem,3.2vw,2.75rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
-          {project.name}
-        </h3>
-        <p className="mt-5 max-w-[46ch] text-[16px] leading-relaxed text-ink/80">{project.description}</p>
-        <div className="mt-8">
+        <Rise>
+          <Meta project={project} />
+        </Rise>
+        <Rise>
+          <h3 className="mt-3 text-[clamp(1.9rem,3.2vw,2.75rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
+            {project.name}
+          </h3>
+        </Rise>
+        <Rise>
+          <p className="mt-5 max-w-[46ch] text-[16px] leading-relaxed text-ink/80">{project.description}</p>
+        </Rise>
+        <Rise className="mt-8">
           <BuiltList items={project.built} />
-        </div>
+        </Rise>
         {project.tech && (
-          <div className="mt-6">
+          <Rise className="mt-6">
             <Tech tech={project.tech} />
-          </div>
+          </Rise>
         )}
         {project.url && (
-          <div className="mt-8 md:mt-auto md:pt-8">
+          <Rise className="mt-8 md:mt-auto md:pt-8">
             <VisitLink project={project} />
-          </div>
+          </Rise>
         )}
       </div>
     </article>
