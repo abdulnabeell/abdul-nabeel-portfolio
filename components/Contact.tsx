@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Copy, Mail } from "lucide-react";
 import { useState } from "react";
+import Magnetic from "./Magnetic";
 import { site } from "@/lib/data";
 import Reveal from "./Reveal";
 
@@ -46,46 +47,50 @@ export default function Contact() {
             building meaningful digital products.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={`mailto:${site.email}?subject=${encodeURIComponent("Hello Abdul")}`}
-              className="inline-flex h-12 items-center justify-center gap-3 bg-sage px-6 text-[15px] font-medium text-ink transition-colors hover:bg-paper"
-            >
-              <Mail size={17} strokeWidth={1.75} />
-              Email me
-            </a>
-            <button
-              type="button"
-              onClick={copy}
-              className="relative inline-flex h-12 min-w-[170px] items-center justify-center gap-3 overflow-hidden border border-[#3a3a3a] px-6 text-[15px] font-medium transition-colors hover:border-paper"
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                {copied ? (
-                  <motion.span
-                    key="done"
-                    initial={{ y: 14, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -14, opacity: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="inline-flex items-center gap-3"
-                  >
-                    <Check size={17} strokeWidth={1.75} className="text-sage" />
-                    Email copied
-                  </motion.span>
-                ) : (
-                  <motion.span
-                    key="idle"
-                    initial={{ y: 14, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -14, opacity: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="inline-flex items-center gap-3"
-                  >
-                    <Copy size={17} strokeWidth={1.75} />
-                    Copy email
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </button>
+            <Magnetic>
+              <a
+                href={`mailto:${site.email}?subject=${encodeURIComponent("Hello Abdul")}`}
+                className="inline-flex h-12 items-center justify-center gap-3 bg-sage px-6 text-[15px] font-medium text-ink transition-colors hover:bg-paper"
+              >
+                <Mail size={17} strokeWidth={1.75} />
+                Email me
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <button
+                type="button"
+                onClick={copy}
+                className="relative inline-flex h-12 min-w-[170px] items-center justify-center gap-3 overflow-hidden border border-[#3a3a3a] px-6 text-[15px] font-medium transition-colors hover:border-paper"
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  {copied ? (
+                    <motion.span
+                      key="done"
+                      initial={{ y: 14, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: -14, opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="inline-flex items-center gap-3"
+                    >
+                      <Check size={17} strokeWidth={1.75} className="text-sage" />
+                      Email copied
+                    </motion.span>
+                  ) : (
+                    <motion.span
+                      key="idle"
+                      initial={{ y: 14, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: -14, opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="inline-flex items-center gap-3"
+                    >
+                      <Copy size={17} strokeWidth={1.75} />
+                      Copy email
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </button>
+            </Magnetic>
             <span className="sr-only" aria-live="polite">{copied ? "Email address copied to clipboard" : ""}</span>
           </div>
         </div>

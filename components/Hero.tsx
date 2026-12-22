@@ -1,4 +1,5 @@
 import { ArrowDown, Download } from "lucide-react";
+import Magnetic from "./Magnetic";
 import { hero, site } from "@/lib/data";
 
 /* Opening timing lives here; the keyframes are in globals.css. Everything has settled by 1.15s. */
@@ -60,21 +61,25 @@ export default function Hero() {
           delay={0.55}
           className="col-span-4 mt-8 flex flex-col gap-3 sm:flex-row md:col-span-3 md:mt-0 md:flex-col md:items-stretch"
         >
-          <a
-            href="#work"
-            className="group inline-flex h-12 items-center justify-between gap-3 bg-ink px-5 text-[15px] font-medium text-paper transition-colors hover:bg-[#2b2b2b]"
-          >
-            Explore my work
-            <ArrowDown size={17} strokeWidth={1.75} className="transition-transform duration-300 motion-safe:group-hover:translate-y-0.5" />
-          </a>
-          <a
-            href={site.resume}
-            download
-            className="group inline-flex h-12 items-center justify-between gap-3 border border-ink px-5 text-[15px] font-medium transition-colors hover:bg-ink hover:text-paper"
-          >
-            Download resume
-            <Download size={17} strokeWidth={1.75} />
-          </a>
+          <Magnetic>
+            <a
+              href="#work"
+              className="group inline-flex h-12 items-center justify-between gap-3 bg-ink px-5 text-[15px] font-medium text-paper transition-colors hover:bg-[#2b2b2b]"
+            >
+              Explore my work
+              <ArrowDown size={17} strokeWidth={1.75} className="transition-transform duration-300 motion-safe:group-hover:translate-y-0.5" />
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <a
+              href={site.resume}
+              download
+              className="group inline-flex h-12 items-center justify-between gap-3 border border-ink px-5 text-[15px] font-medium transition-colors hover:bg-ink hover:text-paper"
+            >
+              Download resume
+              <Download size={17} strokeWidth={1.75} />
+            </a>
+          </Magnetic>
           <div className="mt-2 flex gap-6 text-[15px] text-muted-strong">
             <a href={site.github} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-ink">
               GitHub

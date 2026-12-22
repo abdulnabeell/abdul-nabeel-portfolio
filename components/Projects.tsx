@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import Magnetic from "./Magnetic";
 import { projects, type Project } from "@/lib/data";
 import ProjectMedia from "./ProjectMedia";
 import ProjectVisual from "./ProjectVisual";
@@ -7,27 +8,29 @@ import SectionHeader from "./SectionHeader";
 function VisitLink({ project }: { project: Project }) {
   if (!project.url) return null;
   return (
-    <a
-      href={project.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex w-fit items-center gap-2 border-b border-ink pb-1 text-[15px] font-medium"
-    >
-      Visit {project.domain}
-      <span className="relative block h-[17px] w-[17px] overflow-hidden">
-        <ArrowUpRight
-          size={17}
-          strokeWidth={1.75}
-          className="absolute transition-transform duration-500 ease-out-expo group-hover:-translate-y-full group-hover:translate-x-full"
-        />
-        <ArrowUpRight
-          size={17}
-          strokeWidth={1.75}
-          className="absolute -translate-x-full translate-y-full transition-transform duration-500 ease-out-expo group-hover:translate-x-0 group-hover:translate-y-0"
-        />
-      </span>
-      <span className="sr-only">(opens in a new tab)</span>
-    </a>
+    <Magnetic className="w-fit">
+      <a
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex w-fit items-center gap-2 border-b border-ink pb-1 text-[15px] font-medium"
+      >
+        Visit {project.domain}
+        <span className="relative block h-[17px] w-[17px] overflow-hidden">
+          <ArrowUpRight
+            size={17}
+            strokeWidth={1.75}
+            className="absolute transition-transform duration-500 ease-out-expo group-hover:-translate-y-full group-hover:translate-x-full"
+          />
+          <ArrowUpRight
+            size={17}
+            strokeWidth={1.75}
+            className="absolute -translate-x-full translate-y-full transition-transform duration-500 ease-out-expo group-hover:translate-x-0 group-hover:translate-y-0"
+          />
+        </span>
+        <span className="sr-only">(opens in a new tab)</span>
+      </a>
+    </Magnetic>
   );
 }
 
