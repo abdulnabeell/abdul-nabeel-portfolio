@@ -24,7 +24,7 @@ export default function ProjectMedia({ href, children }: { href?: string; childr
       rel="noopener noreferrer"
       tabIndex={-1}
       aria-hidden
-      className="relative block"
+      className="group/media relative block"
       onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
       onPointerLeave={() => setHover(false)}
       onPointerMove={(e) => {

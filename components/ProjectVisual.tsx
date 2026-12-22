@@ -40,7 +40,11 @@ export default function ProjectVisual({
               placeholder={project.blur ? "blur" : "empty"}
               blurDataURL={project.blur}
               sizes={featured ? "(min-width: 768px) 72vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
-              className="object-cover object-top"
+              className="origin-top object-cover object-top transition-transform duration-700 ease-out-expo motion-safe:group-hover/media:scale-[1.03]"
+            />
+            <span
+              aria-hidden
+              className="absolute inset-0 bg-sage opacity-0 transition-opacity duration-500 group-hover/media:opacity-[0.14]"
             />
           </div>
         ) : (
